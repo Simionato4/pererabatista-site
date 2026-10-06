@@ -15,10 +15,6 @@
 ![Apache](https://img.shields.io/badge/Apache-D22128?style=flat-square&logo=apache&logoColor=white)
 ![Sem frameworks](https://img.shields.io/badge/zero-frameworks-C5A28C?style=flat-square)
 
-<br>
-
-<img src="assets/img/hero/advogado-hero-1200.webp" alt="Seção principal do site" width="100%">
-
 </div>
 
 ---
