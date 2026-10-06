@@ -1,0 +1,12 @@
+# Vídeos brutos / originais (pesados demais para o repositório)
+*.MOV
+*.mov
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
