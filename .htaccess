@@ -15,6 +15,9 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 #    internos, nunca devem ser servidos como página).
 RewriteRule ^(config|includes)/ - [F,L]
 
+# 3b) Bloqueia arquivos ocultos como .env (credenciais/IDs fora do Git).
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
 # 4) sitemap.xml e robots.txt são gerados a partir de config/site.php
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^robots\.txt$ robots.php [L]

@@ -18,6 +18,7 @@ $canonicalPath = '';
 <html lang="pt-BR">
 <?php include __DIR__ . '/includes/head.php'; ?>
 <body>
+<?php include __DIR__ . '/includes/gtm-body.php'; ?>
 <main>
 <?php $headerOverlay = true; include __DIR__ . '/includes/header.php'; ?>
 

@@ -5,6 +5,37 @@ function e(?string $value): string
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+// Lê variáveis do arquivo .env na raiz (fora do Git). Linhas no formato
+// CHAVE=valor; comentários com # e linhas vazias são ignorados.
+function env(string $key, ?string $default = null): ?string
+{
+    static $vars = null;
+    if ($vars === null) {
+        $vars = [];
+        $file = __DIR__ . '/../.env';
+        if (is_file($file)) {
+            foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+                $line = trim($line);
+                if ($line === '' || $line[0] === '#' || !str_contains($line, '=')) {
+                    continue;
+                }
+                [$name, $value] = array_map('trim', explode('=', $line, 2));
+                $vars[$name] = trim($value, "\"'");
+            }
+        }
+    }
+    $value = $vars[$key] ?? getenv($key);
+    return ($value === false || $value === '') ? $default : $value;
+}
+
+// ID do container do Google Tag Manager, validado para nunca imprimir
+// conteúdo arbitrário dentro do <script>.
+function gtm_id(): ?string
+{
+    $id = site_config()['gtm_id'] ?? null;
+    return ($id && preg_match('/^GTM-[A-Z0-9]+$/', $id)) ? $id : null;
+}
+
 function site_config(): array
 {
     static $config = null;

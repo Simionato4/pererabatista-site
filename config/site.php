@@ -41,4 +41,7 @@ return [
     'dominio' => 'https://pererabatista.com',
     'formacao' => null,
     'ga_id' => null,
+
+    // Definido no .env (fora do Git) — ver .env.example.
+    'gtm_id' => env('GTM_ID'),
 ];
