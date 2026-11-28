@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Home — botão "Saiba mais" nos cards de Áreas de atuação (01 e 02), que
+   levam às sub-landing pages /areas/divorcio e
+   /areas/planejamento-matrimonial-e-patrimonial.
+   Mesmo hover do "Fale comigo" (.nav-cta): cresce e escurece um pouco.
+   ========================================================================== */
+
+/* O style.css posiciona todo link do card no canto direito (a seta do
+   WhatsApp); este botão vai no canto esquerdo, na mesma linha. */
+.area-card a.area-saiba-mais {
+  display: inline-block;
+  padding: 11px 18px;
+  background: var(--c-brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform .2s ease, filter .2s ease;
+}
+/* Os títulos dos cards 01 e 02 têm alturas diferentes; o botão fica preso ao
+   pé do card, na linha da seta, assim os dois ficam alinhados. O card ganha
+   mais espaço embaixo para o botão não encostar no texto. */
+.area-card:has(.area-saiba-mais) { padding-bottom: 86px; }
+.area-card a.area-saiba-mais { position: absolute; left: 25px; right: auto; bottom: 16px; margin: 0; }
+
+.area-card a.area-saiba-mais:hover { transform: scale(1.05); filter: brightness(.94); }
+.area-card a.area-saiba-mais:focus-visible { outline: 2px solid var(--c-brass); outline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .area-card a.area-saiba-mais { left: 17px; } /* mesmo recuo do card no celular */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area-card a.area-saiba-mais { transition: none; }
+  .area-card a.area-saiba-mais:hover { transform: none; }
+}

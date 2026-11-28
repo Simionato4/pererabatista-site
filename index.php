@@ -13,6 +13,13 @@ $processo = [
 ];
 
 $canonicalPath = '';
+
+// Botão "Saiba mais" nos cards que têm página própria (sub-landing pages).
+$saibaMais = [
+    'divorcio' => 'areas/divorcio',
+    'planejamento-matrimonial-patrimonial' => 'areas/planejamento-matrimonial-e-patrimonial',
+];
+$extraStyles = ['css/home-areas.css'];
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -67,6 +74,9 @@ $canonicalPath = '';
           <span class="area-number"><?= e(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)) ?></span>
           <h3><?= e($area['titulo']) ?></h3>
           <p><?= e($area['subtitulo']) ?></p>
+          <?php if (isset($saibaMais[$slug])): ?>
+            <a class="area-saiba-mais" href="<?= e(url($saibaMais[$slug])) ?>">Saiba mais</a>
+          <?php endif; ?>
           <a href="<?= e(wa_link($slug)) ?>" target="_blank" rel="noreferrer" aria-label="Falar sobre <?= e($area['titulo']) ?>"><?= icon('arrow-up-right', 18) ?></a>
         </article>
       <?php endforeach; ?>

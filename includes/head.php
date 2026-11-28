@@ -6,12 +6,17 @@ $canonicalPath = $canonicalPath ?? '';
 $breadcrumbs = $breadcrumbs ?? null;
 $faqData = $faqData ?? null;
 $metaRobots = $metaRobots ?? null;
+// Opcionais (adicionados em 2026-11-26, ver _backups/ALTERACOES.md). Se a
+// página não definir, o comportamento é o mesmo de antes.
+$ogDescription = $ogDescription ?? $pageDescription; // og:description diferente da meta description
+$extraStyles = $extraStyles ?? [];                    // CSS extras da página, ex.: ['css/planejamento.css']
+$jsonLd = $jsonLd ?? null;                            // JSON-LD próprio da página, substitui o LegalService padrão
 
 $canonicalUrl = absolute_url($canonicalPath);
 
 $jsonLdBlocks = [];
 
-$jsonLdBlocks[] = [
+$jsonLdBlocks[] = $jsonLd ?? [
     '@context' => 'https://schema.org',
     '@type' => 'LegalService',
     'name' => $config['nome'],
@@ -94,7 +99,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="<?= e($config['nome']) ?>">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
-<meta property="og:description" content="<?= e($pageDescription) ?>">
+<meta property="og:description" content="<?= e($ogDescription) ?>">
 <?php if ($canonicalUrl): ?>
 <meta property="og:url" content="<?= e($canonicalUrl) ?>">
 <?php endif; ?>
@@ -102,6 +107,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="<?= e($pageTitle) ?>">
 <meta name="twitter:description" content="<?= e($pageDescription) ?>">
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+<?php foreach ($extraStyles as $style): ?>
+<link rel="stylesheet" href="<?= asset($style) ?>">
+<?php endforeach; ?>
 <?php foreach ($jsonLdBlocks as $block): ?>
 <script type="application/ld+json"><?= json_encode($block, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <?php endforeach; ?>

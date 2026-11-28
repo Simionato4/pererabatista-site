@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Planejamento Matrimonial — /areas/planejamento-matrimonial-e-patrimonial
+   Layout e valores copiados do design "Planejamento Matrimonial — Perera
+   Batista" (_referencias/layout-novo-Main.dc.html). Tudo com prefixo pn-
+   para não colidir com o style.css do site.
+   Versão anterior em _backups/2026-11-26-layout-v1/assets/css/.
+   ========================================================================== */
+
+/* Newsreader servida pelo próprio site (mesma ideia de Lora/Inter). Arquivos
+   variáveis: um cobre os pesos 400 e 500. Subconjunto latin. */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../fonts/newsreader-variable.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../fonts/newsreader-italic-variable.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+.pn-page {
+  --pn-navy: #14284b;
+  --pn-cream: #f5efe6;
+  --pn-sand: #ece3d6;
+  --pn-brown: #8a6446;
+  --pn-text: #3d4556;
+  --pn-light: #d9dfea;
+  --pn-serif: 'Newsreader', Georgia, serif;
+  margin: 0;
+  background: var(--pn-cream);
+  color: var(--pn-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: normal; /* o design usa o padrão do navegador; o style.css põe 1.5 */
+}
+/* :where(:not(.pm-hero *)) = vale para tudo, menos o topo restaurado do
+   layout anterior (ele usa os tamanhos e cores do style.css). */
+.pn-page :is(h1, h2, h3, p):where(:not(.pm-hero *, .site-footer *)) { margin: 0; letter-spacing: normal; }
+.pn-page em:where(:not(.pm-hero *, .site-footer *)) { font-style: italic; color: #c79d7b; }
+.pn-page .site-footer { line-height: 1.5; } /* rodapé da home: mesma altura de linha de lá */
+.pn-page .pn-cream em, .pn-page .pn-white em { color: #a2714c; }
+
+.pn-wrap { max-width: 1180px; margin: 0 auto; }
+
+/* -- Header e topo: RESTAURADOS do layout anterior (v0), a pedido ---------- */
+/* Cópia das regras de _backups/2026-11-26-layout-v1/assets/css/planejamento.css.
+   Igual à home: header fixo e transparente; ao rolar mais de 40px o main.js
+   adiciona .is-scrolled e o fundo fica azul sólido. */
+html:has(.pm-page) { scroll-padding-top: 90px; }
+.pm-header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 78px; padding: 0 max(20px, calc((100vw - 1160px) / 2)); display: flex; align-items: center; justify-content: space-between; color: #fff; background: transparent; line-height: 1.5; transition: background-color .3s ease, box-shadow .3s ease; }
+.pm-header.is-scrolled { background: var(--c-brand); box-shadow: 0 3px 20px rgba(3,24,44,.13); }
+.pm-brand { display: inline-flex; align-items: center; }
+.pm-header .brand-logo { height: 36px; width: auto; }
+.pm-header-nav { display: flex; gap: 24px; align-items: center; font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
+.pm-back-link { color: rgba(255,255,255,.78); transition: color .2s; }
+.pm-back-link:hover { color: #fff; }
+
+.pm-button { min-height: 52px; padding: 0 23px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; background: var(--c-sand); color: var(--c-ink); font-size: 13px; font-weight: 600; letter-spacing: .015em; transition: background .2s ease, transform .2s ease; }
+.pm-button:hover { background: #f0dfce; transform: translateY(-2px); }
+/* Versão WhatsApp: mesmo visual do "Fale comigo" (.nav-cta): verde, texto
+   branco, ícone à esquerda e o mesmo hover (cresce e escurece um pouco). */
+.pm-button--wa { gap: 10px; background: var(--c-wa); color: #fff; transition: transform .2s ease, filter .2s ease; }
+.pm-button--wa:hover { background: var(--c-wa); color: #fff; transform: scale(1.05); filter: brightness(.94); }
+
+.pm-hero { position: relative; overflow: hidden; color: #fff; background: var(--c-brand); line-height: 1.5; }
+.pm-hero::before { /* leve brilho atrás do losango, dá profundidade ao fundo */
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 60% 80% at 85% 45%, rgba(32,53,101,.85), transparent 70%);
+}
+.pm-hero-shape { position: absolute; z-index: 1; width: 720px; height: 720px; right: -270px; top: 50%; margin-top: -360px; border: 1px solid rgba(229,204,179,.18); transform: rotate(45deg); background: linear-gradient(135deg, rgba(32,53,101,.76), rgba(32,53,101,.16)); }
+.pm-hero-shape::before, .pm-hero-shape::after { content: ''; position: absolute; inset: 64px; border: 1px solid rgba(229,204,179,.14); }
+.pm-hero-shape::after { inset: 128px; }
+.pm-hero-content { position: relative; z-index: 2; padding: calc(78px + 40px) 0 84px; } /* 78px = altura do header fixo */
+.pm-hero-eyebrow { line-height: 1.6; }
+.pm-hero h1 { color: #fff; max-width: 900px; }  /* tamanho: style.css (h1) */
+.pm-hero-copy { max-width: 570px; margin: 0 0 30px; color: rgba(255,255,255,.76); font-size: 15px; line-height: 1.8; }
+
+/* Topo com a foto do escritório de fundo (mesma foto e mesmo degradê da
+   página de Divórcio). Cobre o topo inteiro, atrás do header transparente;
+   ao rolar, o header fica azul e fixo por cima. Substitui o losango. */
+.pm-hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.pm-hero--foto::before {
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(20,40,75,.65) 0, rgba(20,40,75,0) 170px),
+    linear-gradient(90deg, rgba(20,40,75,.94) 0%, rgba(20,40,75,.85) 45%, rgba(20,40,75,.4) 75%, rgba(20,40,75,.25) 100%);
+}
+@media (max-width: 800px) {
+  .pm-hero--foto::before { background: linear-gradient(to bottom, rgba(20,40,75,.9) 0%, rgba(20,40,75,.78) 55%, rgba(20,40,75,.62) 100%); }
+  .pm-hero-bg { object-position: 65% center; }
+}
+.pm-badges { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 38px 0 0; padding: 0; list-style: none; }
+.pm-badges li { color: rgba(255,255,255,.76); font-size: 11px; }
+.pm-badges li::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 9px 1px 0; border-radius: 50%; background: var(--c-brass); }
+
+@media (max-width: 800px) {
+  html:has(.pm-page) { scroll-padding-top: 76px; }
+  .pm-header { height: 64px; padding: 0 18px; }
+  .pm-header .brand-logo { height: 26px; }
+  .pm-header-nav { gap: 12px; font-size: 12px; }
+  .pm-header .nav-cta { padding: 9px 12px; }
+  .pm-hero-content { padding: calc(64px + 24px) 0 56px; } /* 64px = header no celular */
+  .pm-hero-shape { width: 420px; height: 420px; top: auto; bottom: -150px; margin-top: 0; right: -240px; }
+  .pm-hero-copy { font-size: 14px; }
+  .pm-badges { gap: 8px 14px; margin-top: 28px; }
+  .pm-badges li { font-size: 10px; }
+}
+@media (max-width: 400px) { /* em telas estreitas a logo já leva de volta ao site */
+  .pm-back-link { display: none; }
+}
+
+/* -- Botões ---------------------------------------------------------------- */
+.pn-btn {
+  display: inline-block; font-weight: 600; font-size: 15px; text-decoration: none;
+  padding: 16px 26px; border-radius: 6px; transition: filter .2s ease;
+}
+.pn-btn:hover { filter: brightness(1.06); }
+.pn-btn--wa { background: #25a35a; color: #fff; transition: transform .2s ease, filter .2s ease; }
+/* Mesmo hover do "Fale comigo" (.nav-cta): cresce e escurece um pouco. */
+.pn-btn--wa:hover { transform: scale(1.05); filter: brightness(.94); }
+.pn-btn--start { align-self: flex-start; margin-top: 8px; }
+
+/* -- Seções ---------------------------------------------------------------- */
+.pn-section { padding: 104px 24px; }
+.pn-section--flush { padding-top: 0; }
+.pn-cream { background: var(--pn-cream); }
+.pn-white { background: #fff; }
+
+.pn-page .pn-eyebrow { font-size: 12px; letter-spacing: 2.5px; color: var(--pn-brown); font-weight: 600; margin-bottom: 18px; }
+.pn-page .pn-h2 { font-family: var(--pn-serif); font-weight: 400; font-size: 46px; line-height: 1.1; color: var(--pn-navy); }
+.pn-page .pn-h2--gap { margin-bottom: 44px; }
+.pn-page .pn-h2--gap-lg { margin-bottom: 56px; }
+.pn-h3 { font-family: var(--pn-serif); font-weight: 500; font-size: 25px; color: var(--pn-navy); }
+.pn-h3--moment { font-size: 24px; }
+.pn-h3--regime { font-size: 21px; }
+.pn-num { font-size: 13px; color: var(--pn-brown); font-weight: 600; }
+.pn-num--sm { font-size: 12px; }
+
+/* O que é */
+.pn-split { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+/* "Para que serve" dentro da seção "O que é": só um título pequeno acima dos cards */
+.pn-merged { margin-top: 64px; }
+.pn-page .pn-merged-title { margin-bottom: 24px; }
+.pn-split-head { flex: 1 1 360px; }
+.pn-split-body { flex: 1.4 1 480px; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.7; }
+.pn-pills { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.pn-pill {
+  border: 1px solid var(--pn-navy); color: var(--pn-navy);
+  font-size: 13px; font-weight: 600; letter-spacing: 1px; padding: 10px 18px; border-radius: 999px;
+}
+
+/* Grades */
+.pn-grid { display: grid; }
+.pn-grid--vantagens { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.pn-grid--momentos { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+.pn-grid--regimes { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+/* Para que serve */
+.pn-card { background: var(--pn-sand); border-radius: 6px; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; }
+.pn-card p { font-size: 15px; line-height: 1.65; }
+.pn-card--dark { background: var(--pn-navy); color: var(--pn-light); }
+.pn-card--dark .pn-num { color: #d4b08f; }
+.pn-card--dark .pn-h3 { color: #fff; }
+
+/* Quando fazer */
+.pn-moment { border-top: 2px solid #c9ad93; padding-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.pn-moment--last { border-top-color: var(--pn-navy); }
+.pn-moment p { font-size: 15px; line-height: 1.65; }
+
+/* Regimes */
+.pn-regime { background: var(--pn-sand); border-radius: 6px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+.pn-regime p { font-size: 14px; line-height: 1.6; }
+.pn-regime--outline { background: #fff; border: 1px solid #d8c8b6; }
+.pn-page .pn-note { font-size: 13px; color: #6b7280; margin-top: 20px; }
+
+/* -- Hovers ------------------------------------------------------------------
+   Pedido do cliente: efeitos ao passar o mouse em O que é, Vantagens,
+   Quando fazer e Regimes. Só cor, sombra e um leve movimento. */
+.pn-page { --pn-ease: cubic-bezier(.16,1,.3,1); }
+
+/* O que é: selos PREVENTIVO / PROTETIVO ficam azuis (e marrom ao clicar) */
+.pn-pill { cursor: default; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--pn-ease); }
+.pn-pill:hover { background: var(--pn-navy); color: #fff; transform: translateY(-2px); }
+.pn-pill:active { background: var(--pn-brown); border-color: var(--pn-brown); color: #fff; transform: translateY(0); }
+
+/* Vantagens e Regimes: o card fica azul escuro, igual ao card 03 */
+.pn-card, .pn-regime {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .4s var(--pn-ease), box-shadow .4s var(--pn-ease);
+}
+.pn-card .pn-num, .pn-card .pn-h3, .pn-regime .pn-num, .pn-regime .pn-h3 { transition: color .35s ease; }
+.pn-card:hover, .pn-regime:hover {
+  background: var(--pn-navy); border-color: var(--pn-navy); color: var(--pn-light);
+  transform: translateY(-6px); box-shadow: 0 18px 36px rgba(20,40,75,.18);
+}
+.pn-card:hover .pn-num, .pn-regime:hover .pn-num { color: #d4b08f; }
+.pn-card:hover .pn-h3, .pn-regime:hover .pn-h3 { color: #fff; }
+
+/* Quando fazer: um fundo creme aparece atrás do item (sem mudar o layout),
+   a linha de cima fica azul e o título fica marrom */
+.pn-moment { position: relative; isolation: isolate; transition: border-color .3s ease, transform .4s var(--pn-ease); }
+.pn-moment::before {
+  content: ''; position: absolute; z-index: -1; inset: -2px -16px -18px;
+  background: var(--pn-cream); border-radius: 0 0 6px 6px;
+  opacity: 0; transition: opacity .3s ease;
+}
+.pn-moment .pn-h3 { transition: color .3s ease; }
+.pn-moment:hover { border-top-color: var(--pn-navy); transform: translateY(-4px); }
+.pn-moment:hover::before { opacity: 1; }
+.pn-moment:hover .pn-h3 { color: #a2714c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-pill, .pn-card, .pn-regime, .pn-moment { transition: none; }
+  .pn-pill:hover, .pn-card:hover, .pn-regime:hover, .pn-moment:hover { transform: none; }
+}
+
+/* -- Sobre e contato ------------------------------------------------------- */
+.pn-contact { background: var(--pn-navy); color: var(--pn-light); padding: 104px 24px; }
+.pn-about { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.pn-photo { flex: 0 1 300px; height: 380px; border-radius: 6px; overflow: hidden; background: #22375e; }
+.pn-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.pn-about-body { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; }
+.pn-page .pn-eyebrow--light { color: #d4b08f; margin-bottom: 0; }
+.pn-page .pn-h2--light { color: #fff; }
+.pn-about-text { font-size: 16px; line-height: 1.7; max-width: 560px; }
+.pn-details { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 8px; font-size: 14px; line-height: 1.7; }
+.pn-name { font-family: var(--pn-serif); font-size: 22px; color: #fff; }
+.pn-page .pn-oab { color: #d4b08f; font-size: 13px; letter-spacing: 1.5px; }
+.pn-address { display: flex; flex-direction: column; gap: 4px; font-style: normal; }
+.pn-address a, .pn-address span { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; transition: color .2s ease; }
+.pn-address svg { flex: none; color: #d4b08f; } /* ícones de e-mail, celular e endereço */
+.pn-address a:hover { color: #fff; }
+
+/* Rodapé: usa o .site-footer do style.css (o mesmo da home). */
+
+/* -- Foco visível (acessibilidade) ----------------------------------------- */
+.pn-page a:focus-visible { outline: 2px solid #c79d7b; outline-offset: 3px; }
+
+/* -- Celular: só o necessário para caber na tela --------------------------- */
+@media (max-width: 600px) {
+  .pn-section { padding: 72px 20px; }
+  .pn-section--flush { padding-top: 0; }
+  .pn-contact { padding-left: 20px; padding-right: 20px; }
+  .pn-page .pn-h2 { font-size: 36px; }
+  .pn-split-head, .pn-split-body, .pn-about-body { flex-basis: 100%; }
+  .pn-split { gap: 36px; }
+  .pn-grid--vantagens, .pn-grid--momentos, .pn-grid--regimes { grid-template-columns: 1fr; }
+  .pn-photo { flex-basis: 100%; height: auto; aspect-ratio: 300 / 380; max-width: 340px; }
+  .pn-contact { padding-top: 72px; padding-bottom: 72px; }
+}

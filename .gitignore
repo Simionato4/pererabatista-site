@@ -13,3 +13,9 @@ desktop.ini
 
 # Variáveis de ambiente (IDs e chaves locais/servidor)
 .env
+
+# Referencias do v0 (nao vao para a hospedagem)
+_referencias/
+
+# Backups e log de alterações locais (não vão para o Git nem para a hospedagem)
+_backups/
