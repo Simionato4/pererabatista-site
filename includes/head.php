@@ -106,6 +106,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="<?= e($pageTitle) ?>">
 <meta name="twitter:description" content="<?= e($pageDescription) ?>">
+<?php /* Ícone da aba: monograma PB em círculo azul (adicionado em 2026-11-28). */ ?>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= asset('img/favicon/favicon-32.png') ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= asset('img/favicon/icon-192.png') ?>">
+<link rel="apple-touch-icon" href="<?= asset('img/favicon/apple-touch-icon.png') ?>">
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 <?php foreach ($extraStyles as $style): ?>
 <link rel="stylesheet" href="<?= asset($style) ?>">
